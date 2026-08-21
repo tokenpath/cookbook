@@ -1,0 +1,78 @@
+{
+  "method": "autoval_raw",
+  "n_examples": 46,
+  "per_dataset": {
+    "gov_report": {
+      "n": 12,
+      "citation_recall": 0.8236,
+      "citation_precision": 0.8723,
+      "citation_f1": 0.8458
+    },
+    "hotpotqa": {
+      "n": 12,
+      "citation_recall": 0.4342,
+      "citation_precision": 0.627,
+      "citation_f1": 0.4874
+    },
+    "longbench-chat": {
+      "n": 10,
+      "citation_recall": 0.672,
+      "citation_precision": 0.6894,
+      "citation_f1": 0.6484
+    },
+    "multifieldqa_en": {
+      "n": 12,
+      "citation_recall": 0.765,
+      "citation_precision": 0.6201,
+      "citation_f1": 0.6644
+    }
+  },
+  "avg_reported": {
+    "datasets": [
+      "gov_report",
+      "hotpotqa",
+      "longbench-chat"
+    ],
+    "citation_recall": 0.6433,
+    "citation_precision": 0.7296,
+    "citation_f1": 0.6605
+  },
+  "avg_all_datasets": {
+    "datasets": [
+      "gov_report",
+      "hotpotqa",
+      "longbench-chat",
+      "multifieldqa_en"
+    ],
+    "citation_recall": 0.6737,
+    "citation_precision": 0.7022,
+    "citation_f1": 0.6615
+  },
+  "citation_length": {
+    "mean": 15.59,
+    "n": 993,
+    "unit": "glm4"
+  },
+  "cost_latency": {
+    "n": 46,
+    "latency_p50_s": 2.124,
+    "latency_p95_s": 4.242,
+    "usd_per_query_mean": 0.01633,
+    "usd_total": 0.7512
+  },
+  "judge_cost_usd_total": 0.2391,
+  "coverage": {
+    "n_statements": 760,
+    "n_covered_by_probe": 550,
+    "n_rescued_by_fallback": 0,
+    "n_uncited": 210,
+    "n_citations": 993
+  },
+  "variant": {
+    "expand": "none",
+    "pad": 0,
+    "min_conf": 0.0,
+    "max_cites": 4,
+    "fallback": "none"
+  }
+}
