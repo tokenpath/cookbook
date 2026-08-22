@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PDF &harr; Markdown char map</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- PDF.js (UMD build, exposes window.pdfjsLib) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="title">
+        <strong>PDF &harr; Markdown</strong>
+        <span id="docname" class="muted"></span>
+      </div>
+      <div class="tools">
+        <label class="muted"><input type="checkbox" id="hoverToggle" checked /> highlight on hover</label>
+        <span id="coverage" class="muted"></span>
+      </div>
+    </header>
+
+    <main>
+      <section id="left">
+        <div class="pane-label">Markdown <span class="muted">(click any character)</span></div>
+        <pre id="md" tabindex="0"></pre>
+      </section>
+      <div id="divider"></div>
+      <section id="right">
+        <div class="pane-label">Original PDF</div>
+        <div id="pdf"></div>
+      </section>
+    </main>
+
+    <div id="status" class="status"></div>
+
+    <script src="viewer.js"></script>
+  </body>
+</html>
