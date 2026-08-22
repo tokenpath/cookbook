@@ -1,0 +1,17 @@
+{
+  "variant": {
+    "expand": "sentence",
+    "pad": 0,
+    "min_conf": 0.3,
+    "max_cites": 4,
+    "fallback": "explicit"
+  },
+  "n_examples": 46,
+  "totals": {
+    "n_statements": 760,
+    "n_covered_by_probe": 519,
+    "n_rescued_by_fallback": 241,
+    "n_uncited": 0,
+    "n_citations": 919
+  }
+}

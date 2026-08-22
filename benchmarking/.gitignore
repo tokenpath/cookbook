@@ -39,3 +39,12 @@ results/exp4inline_judged_*.jsonl
 
 # Keep: results/*.md, results/*.png, results/exp*_scores*.json, exp1_threshold.json,
 #       exp4_threshold.json, blog/ (post + chart data)
+
+# Default-endpoint rerun (auto_run.py): the raw API responses, the val frozen
+# answers, and the per-variant cited/judged records are large and regenerable.
+# The committed record is the scores/coverage JSONs, the leaderboards, and the
+# comparison table.
+results/exp1nat_autoraw_*.jsonl
+results/exp1nat_frozen_val.jsonl
+results/exp1nat_cited_auto*.jsonl
+results/exp1nat_judged_auto*.jsonl
