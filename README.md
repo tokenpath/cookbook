@@ -1,24 +1,26 @@
 # TokenPath Cookbook
 
 Runnable examples for [TokenPath](https://tokenpath.ai) — token-level attribution
-for LLM output. One API call after generation maps every span of a model's
-answer back to the exact source spans that produced it, measured from model
-attention. Not "this answer cites this chunk" — *these 6 words came from those
-9 words*.
+for LLM output. One API call after generation automatically discovers the
+source-bearing phrases in a model's answer and maps each one back to the exact
+source span that produced it, measured from model attention. Not "this answer
+cites this chunk" — *these 6 words came from those 9 words*.
 
 ```bash
 curl https://api.tokenpath.ai/v1/attributions \
   -H "Authorization: Bearer $TOKENPATH_API_KEY" \
+  -H "Content-Type: application/json" \
   -d '{
-    "document": "In Q3, Northwind's revenue grew 18%…",
+    "document": "In Q3, revenue grew 18% year over year.",
     "question": "How fast did revenue grow?",
-    "answer":   "Revenue grew 18% year over year.",
-    "spans":    [[13, 16]]
+    "answer":   "Revenue grew 18% year over year."
   }'
 ```
 
 Works with output from **any** model — nothing about your generation stack
-changes.
+changes. For advanced workflows that need caller-controlled coverage, such as
+provenance for every leaf in structured JSON, you can optionally provide exact
+answer `spans`.
 
 ## Notebooks
 
@@ -28,9 +30,9 @@ the live API, outputs included. The collection grows as we ship.
 | Notebook | What it shows |
 | --- | --- |
 | [How TokenPath works](notebooks/how-tokenpath-works.ipynb) | The internals, hands-on: turn the attention heatmap into a citation, three things string matching can't do (cross-lingual, paraphrase, tables), and an optional section that reproduces the same attention read from raw Transformers on Llama-3.1-8B. |
-| [Citation highlighting](notebooks/citation-highlighting.ipynb) | Perplexity-style citations whose highlights land on the exact words, not the chunk. Inline + standalone HTML, and the bracket-and-link pattern. |
+| [Citation highlighting](notebooks/citation-highlighting.ipynb) | Perplexity-style citations whose highlights land on the exact words, not the chunk. TokenPath automatically selects the answer phrases; the recipe renders them inline and as standalone HTML. |
 | [Structured output attribution](notebooks/structured-output-attribution.ipynb) | Trace every extracted JSON field back to its exact source span — including disambiguating repeated values that naive string search maps to the wrong occurrence. |
-| [Transcript Q&A attribution](notebooks/transcript-qna-attribution.ipynb) | Meeting notes and transcript answers where every claim links back to the speaker, timestamp, and exact words behind it. |
+| [Transcript Q&A attribution](notebooks/transcript-qna-attribution.ipynb) | Meeting notes and transcript answers where automatically selected phrases link back to the speaker, timestamp, and exact words behind them. |
 | [Heatmap visualization](notebooks/heatmap-visualization.ipynb) | The raw answer-token × document-token attention matrix: densify, plot, and roll up. |
 
 Open in Colab:
