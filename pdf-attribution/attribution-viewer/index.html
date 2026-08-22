@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TokenPath · PDF evidence viewer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark"></span>TokenPath</div>
+      <div class="document-title">Adobe Q2 FY2026 earnings call</div>
+      <div class="status"><span></span><strong id="link-count">—</strong> evidence links</div>
+    </header>
+
+    <main>
+      <section class="answer-pane" aria-label="Attributed answer">
+        <div class="eyebrow">Question</div>
+        <h1 id="question">Loading…</h1>
+
+        <div class="answer-heading">
+          <span>Answer</span>
+          <span>Click highlighted text</span>
+        </div>
+        <div id="answer" class="answer"></div>
+
+        <aside class="evidence-card" aria-live="polite">
+          <div class="evidence-topline">
+            <span class="evidence-number" id="evidence-number">01</span>
+            <span class="confidence" id="confidence">— confidence</span>
+          </div>
+          <blockquote id="source-text">Select a citation to inspect its evidence.</blockquote>
+          <div class="location" id="location">Exact source text</div>
+        </aside>
+
+        <footer>
+          <span>Source attribution by TokenPath</span>
+          <span>Adobe PDF Extract · character bounds</span>
+        </footer>
+      </section>
+
+      <section class="pdf-pane" aria-label="Source PDF">
+        <div class="pdf-toolbar">
+          <div><span class="pdf-dot"></span>Original PDF</div>
+          <div id="page-status">Preparing document…</div>
+        </div>
+        <div id="pdf" class="pdf-scroll"></div>
+      </section>
+    </main>
+
+    <div id="error" class="error" hidden></div>
+    <script src="viewer.js"></script>
+  </body>
+</html>

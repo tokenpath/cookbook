@@ -22,6 +22,12 @@ changes. For advanced workflows that need caller-controlled coverage, such as
 provenance for every leaf in structured JSON, you can optionally provide exact
 answer `spans`.
 
+## Cookbooks
+
+| Cookbook | What it shows |
+| --- | --- |
+| [PDF attribution](pdf-attribution/README.md) | Link statements in an answer to the exact supporting text in a PDF, then highlight that text on the original page. Includes a live Adobe earnings demo and an Adobe PDF Extract pipeline for your own files. |
+
 ## Notebooks
 
 Every recipe here is something we've built and run for real — executed against
@@ -46,7 +52,6 @@ Open in Colab:
 
 Tracked as issues — comment or 👍 to prioritize:
 
-- [PDF attribution](https://github.com/tokenpath/tokenpath-cookbook/issues/1) — cite back into the PDF itself, page + highlight
 - [Cited search agent](https://github.com/tokenpath/tokenpath-cookbook/issues/4) — the tokenpath.ai search demo, end to end
 
 ## Running locally

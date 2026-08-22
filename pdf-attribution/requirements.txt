@@ -1,0 +1,4 @@
+requests>=2.31,<3
+# macOS system Python is linked against LibreSSL and warns with urllib3 2.x.
+urllib3>=1.26.20,<2
+PyMuPDF>=1.23,<2
